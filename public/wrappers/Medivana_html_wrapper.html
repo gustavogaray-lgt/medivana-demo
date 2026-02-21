@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crescendo Demo</title>
+
+  <!-- Google Fonts: Sora Regular (400) and SemiBold (600) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --crescendo-bg: #080808;
+      --crescendo-accent: #696969;
+      --text-color: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      height: 100vh;
+      overflow: hidden;
+      background-color: #f4f4f4;
+    }
+
+    .container {
+      display: flex;
+      width: 100%;
+      height: 100vh;
+      transition: all 0.4s ease;
+    }
+
+    .sidebar {
+      width: 260px;
+      background-color: var(--crescendo-bg);
+      padding: 20px 15px;
+      border-right: 2px solid #333;
+      transition: all 0.4s ease;
+      overflow-y: auto;
+      color: var(--text-color);
+    }
+
+    .sidebar.collapsed { display: none; }
+
+    .logo {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .logo img {
+      max-width: 240px;
+      height: auto;
+    }
+
+    .sidebar h2 {
+      font-size: 16px;
+      color: var(--text-color);
+      margin: 15px 0 10px;
+      font-family: "Sora", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-weight: 600;
+    }
+
+    ul {
+      list-style-type: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    li {
+      padding: 10px;
+      margin: 8px 0;
+      background-color: var(--crescendo-accent);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+      opacity: 0;
+      animation: fadeIn 0.5s forwards;
+
+      font-family: "Sora", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-weight: 400;
+      font-size: 13px;
+      color: #ffffff;
+      text-transform: uppercase;
+
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Make list items keyboard accessible */
+    li:focus {
+      outline: 2px solid #928DFF;
+      outline-offset: 2px;
+    }
+
+    .nav-icon {
+      display: inline-block;
+      margin-right: 12px;
+    }
+
+    li:hover {
+      background-color: #7a7a7a;
+      transform: scale(1.02);
+    }
+
+    li:nth-child(1) { animation-delay: 0.2s; }
+    li:nth-child(2) { animation-delay: 0.3s; }
+    li:nth-child(3) { animation-delay: 0.4s; }
+    li:nth-child(4) { animation-delay: 0.5s; }
+    li:nth-child(5) { animation-delay: 0.6s; }
+    li:nth-child(6) { animation-delay: 0.7s; }
+
+    @keyframes fadeIn { to { opacity: 1; } }
+
+    .content {
+      flex-grow: 1;
+      width: 100%;
+      height: 100vh;
+      position: relative;
+      background-color: #fff;
+      transition: all 0.4s ease;
+    }
+
+    .toggle-button {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      z-index: 999;
+      padding: 10px 15px;
+      background: linear-gradient(135deg, var(--crescendo-accent), #928DFF);
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 50px;
+      font-weight: bold;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    .toggle-button:hover {
+      transform: scale(1.1);
+      background: linear-gradient(135deg, #928DFF, var(--crescendo-accent));
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    iframe.loaded { opacity: 1; }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        position: absolute;
+        z-index: 998;
+        height: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="sidebar" id="sidebar">
+      <div class="logo">
+        <img
+          src="https://github.com/mhornsby44/crescendo-demo-assets/blob/main/Crescendo_Logo_Black.png?raw=true"
+          alt="Crescendo Logo"
+        />
+      </div>
+
+      <ul>
+        <li tabindex="0" onclick="navigateTo('https://storage.googleapis.com/c7o-16zv0f3uuu-cdn/c7olearn/bot/wqgasiqwbl/test.html')">
+          <span class="nav-icon">🤖</span>MEDIVANA CHAT
+        </li>
+
+         <li tabindex="0" onclick="navigateTo('https://app.stage.crescendo.ai/bots/editor/agapjytt8m/settings')">
+          <span class="nav-icon">👾</span>AI BEHAVIOR
+        </li>
+
+        <li tabindex="0" onclick="navigateTo('https://app.stage.crescendo.ai/bots/editor/wqgasiqwbl/dashboard')">
+          <span class="nav-icon">📋</span>DASHBOARD
+        </li>
+
+        <li tabindex="0" onclick="navigateTo('https://app.stage.crescendo.ai/bots/editor/wqgasiqwbl/conversations')">
+          <span class="nav-icon">🎯</span>AI CONVERSATIONS
+        </li>
+
+        <li tabindex="0" onclick="navigateTo('https://app.stage.crescendo.ai/csat/conversation/zd_c7odemo1_132760')">
+          <span class="nav-icon">😊</span>VoC Conversation 
+        </li>
+
+        <li tabindex="0" onclick="navigateTo('https://app.stage.crescendo.ai/settings/kpi/edit/U7gIOWOH6N')">
+          <span class="nav-icon">😊</span>Auto QA Rubrics 
+        </li>
+
+        <li tabindex="0" onclick="navigateTo('https://app.stage.crescendo.ai/settings/categories/edit/0zirfg7g3e')">
+          <span class="nav-icon">💬</span>Custom Categories
+        </li>
+
+        <li tabindex="0" onclick="navigateTo('https://app.stage.crescendo.ai/kb/editor/ffzwv1wyjx/documents')">
+          <span class="nav-icon">👾</span>KNOWLEDGE BASE
+        </li>
+
+       
+
+        <!--<li tabindex="0" onclick="navigateTo('https://app.stage.crescendo.ai/bots/conversation/CAbe25e77aa271a5333e00f037304fa41d')">
+          <span class="nav-icon">👾</span>Voice Call
+        </li> -->
+      
+      </ul>
+    </div>
+
+    <div class="content" id="content">
+      <button
+        class="toggle-button"
+        type="button"
+        onclick="toggleSidebar()"
+        aria-controls="sidebar"
+        aria-expanded="true"
+      >
+        ☰ Menu
+      </button>
+
+      <iframe
+        id="mainFrame"
+        title="Crescendo Demo Content"
+        allow="microphone; autoplay; clipboard-write"
+        src="https://stage.enegel.ai/csat/conversation/zd_c7odemo1_19113"
+      ></iframe>
+    </div>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById("sidebar");
+    const toggleBtn = document.querySelector(".toggle-button");
+    const frame = document.getElementById("mainFrame");
+
+    // Fade-in once the initial iframe content loads
+    frame.addEventListener("load", () => {
+      frame.classList.add("loaded");
+    });
+
+    function toggleSidebar() {
+      const isCollapsed = sidebar.classList.toggle("collapsed");
+      toggleBtn.setAttribute("aria-expanded", String(!isCollapsed));
+    }
+
+    function navigateTo(url) {
+      frame.classList.remove("loaded");
+
+      // ensure fade-in happens after the new page loads
+      const handleLoad = () => {
+        frame.classList.add("loaded");
+        frame.removeEventListener("load", handleLoad);
+      };
+      frame.addEventListener("load", handleLoad);
+
+      frame.src = url;
+    }
+
+    // Optional: allow Enter key to activate focused <li>
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && document.activeElement?.tagName === "LI") {
+        document.activeElement.click();
+      }
+    });
+  </script>
+</body>
+</html>
